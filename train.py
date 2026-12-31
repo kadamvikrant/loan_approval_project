@@ -31,7 +31,7 @@ prep = ColumnTransformer([
 models = {
     "Logistic Regression": (LogisticRegression(max_iter=1000), {"model__C": [0.1, 1, 10]}),
     "Decision Tree": (DecisionTreeClassifier(random_state=42), {"model__max_depth": [3, 5, 7]}),
-    "Random Forest": (RandomForestClassifier(random_state=42), {"model__max_depth": [4, 7, None]}),
+    "Random Forest": (RandomForestClassifier(random_state=42, class_weight="balanced"), {"model__max_depth": [4, 7, None]}),
     "Gradient Boosting": (GradientBoostingClassifier(random_state=42),
                           {"model__learning_rate": [0.03, 0.1], "model__max_depth": [2, 3]}),
 }
